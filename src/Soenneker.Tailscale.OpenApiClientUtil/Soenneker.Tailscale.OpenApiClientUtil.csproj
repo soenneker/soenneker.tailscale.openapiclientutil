@@ -46,7 +46,7 @@
     </ItemGroup>
 
     <ItemGroup>
-        <PackageReference Include="Soenneker.Tailscale.HttpClients" Version="11.0.118" />
+        <PackageReference Include="Soenneker.Tailscale.HttpClients" Version="11.0.119" />
         <PackageReference Include="Soenneker.Tailscale.OpenApiClient" Version="11.0.59" />
     </ItemGroup>
 </Project>

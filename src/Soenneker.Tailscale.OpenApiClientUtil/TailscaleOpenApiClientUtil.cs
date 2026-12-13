@@ -18,9 +18,10 @@ public sealed class TailscaleOpenApiClientUtil : ITailscaleOpenApiClientUtil
 
     public TailscaleOpenApiClientUtil(ITailscaleOpenApiHttpClient httpClientUtil)
     {
-        _client = new AsyncSingleton<TailscaleOpenApiClient>(async token =>
+        _client = new AsyncSingleton<TailscaleOpenApiClient>(httpClientUtil, static async (state, token) =>
         {
-            HttpClient httpClient = await httpClientUtil.Get(token).NoSync();
+            var clientProvider = (ITailscaleOpenApiHttpClient)state;
+            HttpClient httpClient = await clientProvider.Get(token).NoSync();
 
             var requestAdapter = new HttpClientRequestAdapter(new AnonymousAuthenticationProvider(), httpClient: httpClient);
 

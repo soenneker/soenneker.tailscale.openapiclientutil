@@ -14,6 +14,7 @@ namespace Soenneker.Tailscale.OpenApiClientUtil;
 /// <inheritdoc cref="ITailscaleOpenApiClientUtil" />
 public sealed class TailscaleOpenApiClientUtil : ITailscaleOpenApiClientUtil
 {
+    private static readonly AnonymousAuthenticationProvider _authenticationProvider = new();
     private readonly AsyncSingleton<TailscaleOpenApiClient> _client;
 
     public TailscaleOpenApiClientUtil(ITailscaleOpenApiHttpClient httpClientUtil)
@@ -23,7 +24,7 @@ public sealed class TailscaleOpenApiClientUtil : ITailscaleOpenApiClientUtil
             var clientProvider = (ITailscaleOpenApiHttpClient)state;
             HttpClient httpClient = await clientProvider.Get(token).NoSync();
 
-            var requestAdapter = new HttpClientRequestAdapter(new AnonymousAuthenticationProvider(), httpClient: httpClient);
+            var requestAdapter = new HttpClientRequestAdapter(_authenticationProvider, httpClient: httpClient);
 
             return new TailscaleOpenApiClient(requestAdapter);
         });
